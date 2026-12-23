@@ -1,0 +1,187 @@
+index	name	color
+2	Left cerebral white matter	#f5f5f5
+4	Left lateral ventricle	#781286
+5	Left inferior lateral ventricle	#c43afa
+7	Left cerebellum white matter	#dcf8a4
+8	Left cerebellum cortex	#e69422
+10	Left thalamus	#00760e
+11	Left caudate	#7abadc
+12	Left putamen	#ec0db0
+13	Left pallidum	#0c30ff
+14	3rd ventricle	#ccb68e
+15	4th ventricle	#2acca4
+16	Brain stem	#779fb0
+17	Left hippocampus	#dcd814
+18	Left amygdala	#67ffff
+26	Left accumbens area	#ffa500
+28	Left ventralDC	#a52a2a
+31	Left vhoroid plexus	#00c8c8
+41	Right cerebral white matter	#f5f5f5
+43	Right lateral ventricle	#781286
+44	Right inferior lateral ventricle	#c43afa
+46	Right cerebellum white matter	#dcf8a4
+47	Right cerebellum cortex	#e69422
+49	Right thalamus	#00760e
+50	Right caudate	#7abadc
+51	Right putamen	#ec0db0
+52	Right pallidum	#0d30ff
+53	Right hippocampus	#dcd814
+54	Right amygdala	#67ffff
+58	Right accumbens area	#ffa500
+60	Right ventralDC	#a52a2a
+62	Right vessel	#a020f0
+63	Right choroid plexus	#00c8dd
+85	Optic chiasm	#eaa91e
+251	Posterior corpus callosum	#000040
+252	Mid posterior corpus callosum	#000070
+253	Central corpus callosum	#0000a0
+254	Mid anterior corpus callosum	#0000d0
+255	Anterior corpus callosum	#0000ff
+11101	Left frontomarginal gyrus and sulcus	#17dc3c
+11102	Left occipital inferior gyrus and sulcus	#173cb4
+11103	Left paracentral gyrus and sulcus	#3f643c
+11104	Left subcentral gyrus and sulcus	#3f14dc
+11105	Left transverse frontopol gyrus and sulcus	#0d00fa
+11106	Left anterior cingulate gyrus and sulcus	#1a3c00
+11107	Left middle anterior cingulate gyrus and sulcus	#1a3c4b
+11108	Left middle posterior cingulate gyrus and sulcus	#1a3c96
+11109	Left posterior dorsal cingulate gyrus	#193cfa
+11110	Left posterior ventral cingulate gyrus	#3c1919
+11111	Left cuneus	#b41414
+11112	Left frontal inferior opercular gyrus	#dc1464
+11113	Left frontal inferior orbital gyrus	#8c3c3c
+11114	Left frontal inferior triangul gyrus	#b4dc8c
+11115	Left frontal middle gyrus	#8c64b4
+11116	Left frontal superior gyrus	#b4148c
+11117	Left insular long and central insular gyrus and sulcus	#170a0a
+11118	Left insular short gyrus	#e18c8c
+11119	Left occipital middle gyrus	#b43cb4
+11120	Left occipital superior gyrus	#14dc3c
+11121	Left occipital temporal lateral fusiform gyrus	#3c148c
+11122	Left occipital temporal medial lingual gyrus	#dcb48c
+11123	Left occipital temporal medial parahippocampal gyrus	#416414
+11124	Left orbital gyrus	#dc3c14
+11125	Left angular gyrus	#143cdc
+11126	Left supramarginal gyrus	#64643c
+11127	Left superior parietal gyrus	#dcb4dc
+11128	Left postcentral gyrus	#14b48c
+11129	Left precentral gyrus	#3c8cb4
+11130	Left precuneus	#19148c
+11131	Left rectus gyrus	#143c64
+11132	Left subcallosal gyrus	#3cdc14
+11133	Left temporal superior and transverse gyrus	#3c3cdc
+11134	Left temporal superior lateral gyrus	#dc3cdc
+11135	Left temporal superior planum polare	#41dc3c
+11136	Left temporal superior planum temporale	#198c14
+11137	Left temporal inferior gyrus	#dcdc64
+11138	Left temporal middle gyrus	#b43c3c
+11139	Left anterior horizontal lateral fissure	#3d14dc
+11140	Left anterior vertical lateral fissure	#3d143c
+11141	Left posterior lateral fissure	#3d3c64
+11143	Left occipital pole	#8c143c
+11144	Left temporal pole	#dcb414
+11145	Left calcarine sulcus	#3fb4b4
+11146	Left central sulcus	#dd140a
+11147	Left cingulate marginalis sulcus	#dd1464
+11148	Left circular insula anterior sulcus	#dd3c8c
+11149	Left circular insula inferior sulcus	#dd14dc
+11150	Left circular insula superior sulcus	#3ddcdc
+11151	Left collateral transverse anterior sulcus	#64c8c8
+11152	Left collateral transverse post sulcus	#0ac8c8
+11153	Left frontal inferior sulcus	#dddc14
+11154	Left frontal middle sulcus	#8d1464
+11155	Left frontal superior sulcus	#3ddc64
+11156	Left intermedius primus Jensen sulcus	#8d3c14
+11157	Left intraparietal and transverse parietal sulcus	#8f14dc
+11158	Left occipital middle and luntaus sulcus	#653cdc
+11159	Left occipital superior and transverse sulcus	#15148c
+11160	Left occipital anterior sulcus	#3d14b4
+11161	Left occipital temporal lateral sulcus	#dd8c14
+11162	Left occipital temporal medial and lingual sulcus	#8d64dc
+11163	Left orbital lateral sulcus	#dd6414
+11164	Left orbital medial olfact sulcus	#b5c814
+11165	Left orbital H Shaped sulcus	#651414
+11166	Left parieto occipital sulcus	#6564b4
+11167	Left pericallosal sulcus	#b5dc14
+11168	Left postcentral sulcus	#158cc8
+11169	Left precentral inferior part sulcus	#1514f0
+11170	Left precentral superior part sulcus	#1514c8
+11171	Left suborbital sulcus	#15143c
+11172	Left subparietal sulcus	#653c3c
+11173	Left temporal inferior sulcus	#15b4b4
+11174	Left temporal superior sulcus	#dfdc3c
+11175	Left temporal transverse sulcus	#dd3c3c
+12101	Right frontomarginal gyrus and sulcus	#17dc3c
+12102	Right occipital inferior gyrus and sulcus	#173cb4
+12103	Right paracentral gyrus and sulcus	#3f643c
+12104	Right subcentral gyrus and sulcus	#3f14dc
+12105	Right transverse frontopol gyrus and sulcus	#0d00fa
+12106	Right anterior cingulate gyrus and sulcus	#1a3c00
+12107	Right middle anterior cingulate gyrus and sulcus	#1a3c4b
+12108	Right middle posterior cingulate gyrus and sulcus	#1a3c96
+12109	Right posterior dorsal cingulate gyrus	#193cfa
+12110	Right posterior ventral cingulate gyrus	#3c1919
+12111	Right cuneus	#b41414
+12112	Right frontal inferior Opercular gyrus	#dc1464
+12113	Right frontal inferior Orbital gyrus	#8c3c3c
+12114	Right frontal inferior Triangul gyrus	#b4dc8c
+12115	Right frontal middle gyrus	#8c64b4
+12116	Right frontal superior gyrus	#b4148c
+12117	Right insular long and central insular gyrus and sulcus	#170a0a
+12118	Right insular short gyrus	#e18c8c
+12119	Right occipital middle gyrus	#b43cb4
+12120	Right occipital superior gyrus	#14dc3c
+12121	Right occipital temporal lateral fusiform gyrus	#3c148c
+12122	Right occipital temporal medial lingual gyrus	#dcb48c
+12123	Right occipital temporal medial parahippocampal gyrus	#416414
+12124	Right orbital gyrus	#dc3c14
+12125	Right angular gyrus	#143cdc
+12126	Right supramarginal gyrus	#64643c
+12127	Right superior parietal gyrus	#dcb4dc
+12128	Right postcentral gyrus	#14b48c
+12129	Right precentral gyrus	#3c8cb4
+12130	Right precuneus	#19148c
+12131	Right rectus gyrus	#143c64
+12132	Right subcallosal gyrus	#3cdc14
+12133	Right temporal superior and transverse gyrus	#3c3cdc
+12134	Right temporal superior lateral gyrus	#dc3cdc
+12135	Right temporal superior planum polare	#41dc3c
+12136	Right temporal superior planum temporale	#198c14
+12137	Right temporal inferior gyrus	#dcdc64
+12138	Right temporal middle gyrus	#b43c3c
+12139	Right anterior horizontal lateral fissure	#3d14dc
+12140	Right anterior vertical lateral fissure	#3d143c
+12141	Right posterior lateral fissure	#3d3c64
+12143	Right occipital pole	#8c143c
+12144	Right temporal pole	#dcb414
+12145	Right calcarine sulcus	#3fb4b4
+12146	Right central sulcus	#dd140a
+12147	Right cingulate marginalis sulcus	#dd1464
+12148	Right circular insula anterior sulcus	#dd3c8c
+12149	Right circular insula inferior sulcus	#dd14dc
+12150	Right circular insula superior sulcus	#3ddcdc
+12151	Right collateral transverse anterior sulcus	#64c8c8
+12152	Right collateral transverse post sulcus	#0ac8c8
+12153	Right frontal inferior sulcus	#dddc14
+12154	Right frontal middle sulcus	#8d1464
+12155	Right frontal superior sulcus	#3ddc64
+12156	Right intermedius primus Jensen sulcus	#8d3c14
+12157	Right intraparietal and transverse parietal sulcus	#8f14dc
+12158	Right occipital middle and luntaus sulcus	#653cdc
+12159	Right occipital superior and transverse sulcus	#15148c
+12160	Right occipital anterior sulcus	#3d14b4
+12161	Right occipital temporal lateral sulcus	#dd8c14
+12162	Right occipital temporal medial and lingual sulcus	#8d64dc
+12163	Right orbital lateral sulcus	#dd6414
+12164	Right orbital medial olfact sulcus	#b5c814
+12165	Right orbital H Shaped sulcus	#651414
+12166	Right parieto occipital sulcus	#6564b4
+12167	Right pericallosal sulcus	#b5dc14
+12168	Right postcentral sulcus	#158cc8
+12169	Right precentral inferior part sulcus	#1514f0
+12170	Right precentral superior part sulcus	#1514c8
+12171	Right suborbital sulcus	#15143c
+12172	Right subparietal sulcus	#653c3c
+12173	Right temporal inferior sulcus	#15b4b4
+12174	Right temporal superior sulcus	#dfdc3c
+12175	Right temporal transverse sulcus	#dd3c3c
