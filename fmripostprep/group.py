@@ -155,7 +155,7 @@ def describe(path, name, source):
 def add_surfaces():
     for kind, url in SURFACES.items():
         for hemisphere in HEMISPHERES:
-            file = f"hemi-{hemisphere}_space-fsLR_den-32k_{kind}.surf.gii"
+            file = f"hemi-{hemisphere}_space-{SPACE}_den-32k_{kind}.surf.gii"
             if missing([file]):
                 print(f"Downloading {file}")
                 with new_files(FOLDER) as temporary:

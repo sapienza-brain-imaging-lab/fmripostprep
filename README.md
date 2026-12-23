@@ -45,6 +45,7 @@ For each participant, or session, with the same names as fMRIPrep:
 The surfaces that fMRIPrep calls `space-fsLR` have the vertices of fsLR, but the
 coordinates of the T1w image. Those called `space-MNI152NLin6Asym` have the same vertices,
 so they can show the same maps, and the coordinates of the volumetric part of CIFTI files.
+The average surfaces of the group have these coordinates too, and hence the same name.
 
 The atlas needs the FreeSurfer outputs, in `derivatives/fmriprep/sourcedata/freesurfer`
 or in `derivatives/freesurfer`.
@@ -57,7 +58,7 @@ the image: everything is downloaded from public sources, at fixed versions.
 | `space-MNI152NLin6Asym_desc-Colin27_T1w`   | Colin27, normalized with ANTs     | TemplateFlow |
 | `seg-HarvardOxford{Cortical,Subcortical}`  | Harvard-Oxford, threshold 25%     | TemplateFlow |
 | `seg-JHU{Labels,Tracts}`                   | JHU white matter, threshold 25%   | FSL |
-| `hemi-?_space-fsLR_den-32k_*.surf.gii`     | HCP S1200 average surfaces        | [ciftify], [hcp-utils] (flat) |
+| `hemi-?_space-MNI152NLin6Asym_den-32k_*`   | HCP S1200 average surfaces, fsLR  | [ciftify], [hcp-utils] (flat) |
 | `sulc`                                     | HCP S1200 average sulcal depth    | [ciftify] |
 | `seg-{HCPMMP,YeoRSN7,YeoRSN17,Power11}`    | cortical parcellations            | [ciftify] |
 | `seg-{Brodmann,Composite,Gordon333}`       | cortical parcellations            | [fs_LR_32] |
