@@ -26,13 +26,6 @@ standard anatomical outputs from the existing ones (`--derivatives`): the normal
 is only computed if its transforms are missing. fMRIPrep writes elsewhere, and only the
 new files are copied, so that its reports are not replaced.
 
-The files that `freeimport` (of `bilserver-fmriprep`) added to this folder are removed,
-each one only after its replacement has been created:
-
-- anything named `destrieux2009`;
-- inflated fsLR surfaces;
-- images in MNI152NLin6Asym at 1 mm without a JSON file, which those of fMRIPrep have.
-
 ## In `derivatives/fmripostprep`
 
 For each participant, or session, with the same names as fMRIPrep:
