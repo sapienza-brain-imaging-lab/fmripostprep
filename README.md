@@ -68,6 +68,13 @@ Destrieux atlas, which comes with the FreeSurfer of fMRIPrep.
 
 The original files have their own terms of use, in particular those of HCP and FSL.
 
+## Releases
+
+When a release is published on GitHub, with a tag such as `v1.2.3`, the image is built and
+published on Docker Hub as `1.2.3` and `latest`. In "Secrets and variables > Actions", the
+repository, or its organization, needs the variable `DOCKERHUB_USERNAME` and the secret
+`DOCKERHUB_TOKEN`, an access token of Docker Hub that can read and write.
+
 [ciftify]: https://github.com/edickie/ciftify
 [hcp-utils]: https://github.com/rmldj/hcp-utils
 [fs_LR_32]: https://github.com/DiedrichsenLab/fs_LR_32

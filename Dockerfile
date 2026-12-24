@@ -1,7 +1,8 @@
 FROM nipreps/fmriprep:26.0.0
 LABEL maintainer="Gaspare Galati <gaspare.galati@uniroma1.it>"
 
-COPY fmripostprep /opt/fmripostprep/fmripostprep
+# With --link, the base image does not have to be extracted to build this one
+COPY --link fmripostprep /opt/fmripostprep/fmripostprep
 
 VOLUME [ "/in", "/work", "/templateflow" ]
 
