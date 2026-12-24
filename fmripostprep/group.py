@@ -13,6 +13,7 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 
+from . import destrieux
 from .tools import (
     HEMISPHERES,
     OUTPUT_DIR,
@@ -128,7 +129,16 @@ JHU = {
 
 
 def complete():
-    run_all((add_surfaces, add_cifti_files, add_harvard_oxford, add_jhu, add_colin27))
+    run_all(
+        (
+            add_surfaces,
+            add_cifti_files,
+            add_destrieux,
+            add_harvard_oxford,
+            add_jhu,
+            add_colin27,
+        )
+    )
 
 
 def missing(names):
@@ -180,6 +190,63 @@ def add_cifti_files():
                 )
                 original.unlink()
                 describe(temporary / file, name, url)
+
+
+def sphere(name, hemisphere, density, space=None):
+    return template(
+        name,
+        space=space,
+        hemi=hemisphere,
+        density=density,
+        suffix="sphere",
+        extension=".surf.gii",
+    )
+
+
+def vertex_areas(name, hemisphere, density):
+    return template(
+        name,
+        hemi=hemisphere,
+        density=density,
+        desc="vaavg",
+        suffix="midthickness",
+        extension=".shape.gii",
+    )
+
+
+def add_destrieux():
+    """The one of the average subject of FreeSurfer, which is in the image."""
+    file = "space-fsLR_seg-Destrieux2009_den-32k_dseg.dlabel.nii"
+    if not missing([file]):
+        return
+    print(f"Importing {file} from FreeSurfer")
+    annotations = Path(os.environ["FREESURFER_HOME"]) / "subjects/fsaverage/label"
+    labels = {}
+    with tempfile.TemporaryDirectory() as name, new_files(FOLDER) as temporary:
+        work = Path(name)
+        for hemisphere in HEMISPHERES:
+            original = work / f"{hemisphere}.label.gii"
+            resampled = work / f"{hemisphere}_32k.label.gii"
+            destrieux.import_annotation(
+                annotations / f"{hemisphere.lower()}h.aparc.a2009s.annot",
+                original,
+                hemisphere,
+            )
+            run(
+                *("wb_command", "-label-resample", original),
+                sphere("fsaverage", hemisphere, "164k"),
+                sphere("fsLR", hemisphere, "32k", space="fsaverage"),
+                *("ADAP_BARY_AREA", resampled, "-largest", "-area-metrics"),
+                vertex_areas("fsaverage", hemisphere, "164k"),
+                vertex_areas("fsLR", hemisphere, "32k"),
+            )
+            labels[hemisphere] = nib.load(resampled).darrays[0].data
+        destrieux.save_cifti(temporary / file, labels)
+        describe(
+            temporary / file,
+            "Destrieux atlas (Destrieux et al., 2010), on the average subject",
+            "freesurfer:fsaverage/label/?h.aparc.a2009s.annot",
+        )
 
 
 def add_harvard_oxford():

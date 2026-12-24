@@ -1,6 +1,5 @@
 """What is added to each anatomy preprocessed by fMRIPrep."""
 
-import csv
 import os
 import re
 import shutil
@@ -8,8 +7,9 @@ from pathlib import Path
 
 import nibabel as nib
 import numpy as np
-from nibabel import freesurfer, gifti
+from nibabel import gifti
 
+from . import destrieux
 from .tools import (
     FMRIPREP_DIR,
     HEMISPHERES,
@@ -22,7 +22,6 @@ from .tools import (
     resample,
     run,
     run_all,
-    save_labels,
     template,
     write_json,
 )
@@ -31,9 +30,6 @@ STANDARD = f"space-{SPACE}_res-1"
 # Surfaces that have the coordinates of a brain, unlike the inflated ones
 FOLDED = ("white", "pial", "midthickness")
 ATLAS = "desc-destrieux2009_dseg"
-ATLAS_TABLE = Path(__file__).parent / f"{ATLAS}.tsv"
-# In the table, the regions of each hemisphere follow the order of FreeSurfer
-ATLAS_OFFSET = {"L": 11100, "R": 12100}
 
 
 def find_anatomies():
@@ -267,7 +263,7 @@ class Anatomy:
                 paths = [temporary / f"{self.prefix}_{name}" for name in names]
                 self.import_volumes(folder, temporary, paths[:3])
                 self.import_surfaces(folder, temporary, paths[3:5], paths[5])
-            shutil.copyfile(ATLAS_TABLE, OUTPUT_DIR / ATLAS_TABLE.name)
+            shutil.copyfile(destrieux.TABLE, OUTPUT_DIR / f"{ATLAS}.tsv")
         self.remove_old("*destrieux2009*")
 
     def find_freesurfer(self):
@@ -296,28 +292,10 @@ class Anatomy:
         image.unlink()
 
     def import_surfaces(self, folder, temporary, targets, cifti):
-        with ATLAS_TABLE.open() as file:
-            rows = [*csv.DictReader(file, delimiter="\t")]
-        table = {0: ("???", (0.0, 0.0, 0.0, 0.0))}
-        for row in rows:
-            color = bytes.fromhex(row["color"].removeprefix("#"))
-            table[int(row["index"])] = (row["name"], (*(c / 255 for c in color), 1.0))
-
         resampled = {}
-        for (hemisphere, offset), target in zip(ATLAS_OFFSET.items(), targets):
+        for hemisphere, target in zip(HEMISPHERES, targets):
             annotation = f"label/{hemisphere.lower()}h.aparc.a2009s.annot"
-            # The first two are the unknown regions, with or without a label
-            indices = freesurfer.read_annot(folder / annotation)[0]
-            labels = np.where(indices > 0, indices + offset, 0)
-            # Not in the table: the medial wall
-            labels[~np.isin(labels, [*table])] = 0
-            regions = {
-                key: value
-                for key, value in table.items()
-                if key == 0 or offset < key < offset + 100
-            }
-            save_surface_labels(target, labels, regions, hemisphere)
-
+            destrieux.import_annotation(folder / annotation, target, hemisphere)
             output = temporary / f"{hemisphere}.label.gii"
             run(
                 *("wb_command", "-label-resample", target),
@@ -336,30 +314,9 @@ class Anatomy:
             )
             resampled[hemisphere] = nib.load(output).darrays[0].data
             output.unlink()
-        cortical = {key: value for key, value in table.items() if key == 0 or key > 11100}
-        save_labels(cifti, "Destrieux 2009", resampled, cortical)
+        destrieux.save_cifti(cifti, resampled)
 
     def sphere(self, hemisphere):
         name = f"hemi-{hemisphere}_space-fsLR_desc"
         msm = self.preprocessed(f"{name}-msmsulc_sphere.surf.gii")
         return msm if msm.exists() else self.required(f"{name}-reg_sphere.surf.gii")
-
-
-def save_surface_labels(path, labels, table, hemisphere):
-    label_table = gifti.GiftiLabelTable()
-    for key, (name, color) in table.items():
-        label = gifti.GiftiLabel(key, *color)
-        label.label = name
-        label_table.labels.append(label)
-    structure = {"L": "CortexLeft", "R": "CortexRight"}[hemisphere]
-    data = gifti.GiftiDataArray(
-        labels.astype(np.int32),
-        intent="NIFTI_INTENT_LABEL",
-        datatype="NIFTI_TYPE_INT32",
-        meta=gifti.GiftiMetaData(Name="Destrieux 2009"),
-    )
-    gifti.GiftiImage(
-        darrays=[data],
-        labeltable=label_table,
-        meta=gifti.GiftiMetaData(AnatomicalStructurePrimary=structure),
-    ).to_filename(path)

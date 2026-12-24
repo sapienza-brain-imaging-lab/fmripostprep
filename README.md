@@ -51,7 +51,8 @@ The atlas needs the FreeSurfer outputs, in `derivatives/fmriprep/sourcedata/free
 or in `derivatives/freesurfer`.
 
 In `group-all/anat`, what is needed to show the results of groups. Nothing is included in
-the image: everything is downloaded from public sources, at fixed versions.
+this image: everything is downloaded from public sources, at fixed versions, except for the
+Destrieux atlas, which comes with the FreeSurfer of fMRIPrep.
 
 | Files                                      | Contents                          | Source |
 | ------------------------------------------ | --------------------------------- | ------ |
@@ -63,6 +64,7 @@ the image: everything is downloaded from public sources, at fixed versions.
 | `seg-{HCPMMP,YeoRSN7,YeoRSN17,Power11}`    | cortical parcellations            | [ciftify] |
 | `seg-{Brodmann,Composite,Gordon333}`       | cortical parcellations            | [fs_LR_32] |
 | `seg-ColeAnticevic`                        | cortical and subcortical networks | [ColeAnticevicNetPartition] |
+| `seg-Destrieux2009`                        | Destrieux atlas of `fsaverage`, with the numbers, names and colors of the participants | FreeSurfer |
 
 The original files have their own terms of use, in particular those of HCP and FSL.
 
