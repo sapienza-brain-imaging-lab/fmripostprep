@@ -40,6 +40,11 @@ def main():
     write_dataset_files()
 
     failed = [f"sub-{name}: no anatomy preprocessed by fMRIPrep" for name in unknown]
+    if not anatomies and not names:
+        failed.append(
+            "No participant: there is no readable "
+            f"{FMRIPREP_DIR}/sub-*/[ses-*/]anat/*_desc-preproc_T1w.nii.gz"
+        )
     steps = [
         (anatomy.name, anatomy.complete)
         for anatomy in anatomies
