@@ -40,12 +40,18 @@ def find_anatomies():
     return [Anatomy(path) for path in sorted(paths) if "_space-" not in path.name]
 
 
+def remove_index():
+    """That of the files of fMRIPrep, created by MATLAB: to be done if they change."""
+    (FMRIPREP_DIR / "bids.mat").unlink(missing_ok=True)
+
+
 def remove_old_tables():
     """Those of freeimport, when no segmentation needs them any more."""
     if any(FMRIPREP_DIR.glob("sub-*/**/anat/*destrieux2009*")):
         return
     for table in FMRIPREP_DIR.glob("*destrieux2009_dseg.tsv"):
         table.unlink()
+        remove_index()
 
 
 class Anatomy:
@@ -93,6 +99,7 @@ class Anatomy:
                 if not self.is_from_fmriprep(path.name[len(self.prefix) + 1 :]):
                     print(f"Removing {path.name}, created by freeimport")
                     path.unlink()
+                    remove_index()
 
     # --- Volumes ---
 
@@ -127,6 +134,7 @@ class Anatomy:
                 # Taken from the name of the T1w image, when it is not a raw one
                 name = re.sub(r"_desc-preproc(_dseg|_probseg)", r"\1", file.name)
                 shutil.copyfile(file, temporary / name)
+        remove_index()
         shutil.rmtree(folder)
 
     def add_volumes(self):
