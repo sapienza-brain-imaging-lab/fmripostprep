@@ -66,7 +66,9 @@ class Anatomy:
         self.target = OUTPUT_DIR.joinpath(*folders, "anat")
 
     def complete(self):
-        run_all((self.add_volumes, self.add_surfaces, self.add_atlas))
+        # The atlas comes first: fMRIPrep, launched to add the volumes, would stop if it
+        # found that of freeimport, taking it for another segmentation
+        run_all((self.add_atlas, self.add_volumes, self.add_surfaces))
 
     def preprocessed(self, name):
         """A file of fMRIPrep."""
