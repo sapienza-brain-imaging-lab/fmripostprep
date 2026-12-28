@@ -36,15 +36,18 @@ def main():
         sys.exit(f"Error: {FMRIPREP_DIR} does not exist")
 
     anatomies = participant.find_anatomies()
+    if not anatomies:
+        sys.exit(
+            "Error: there are no participants. This program needs the native outputs of "
+            f"fMRIPrep, starting from {FMRIPREP_DIR}/sub-*/[ses-*/]anat/"
+            "*_desc-preproc_T1w.nii.gz, but there are none, or they cannot be read"
+        )
     unknown = names - {anatomy.participant for anatomy in anatomies}
     write_dataset_files()
 
     failed = [f"sub-{name}: no anatomy preprocessed by fMRIPrep" for name in unknown]
-    if not anatomies and not names:
-        failed.append(
-            "No participant: there is no readable "
-            f"{FMRIPREP_DIR}/sub-*/[ses-*/]anat/*_desc-preproc_T1w.nii.gz"
-        )
+    for message in failed:
+        print(f"Error: {message}")
     steps = [
         (anatomy.name, anatomy.complete)
         for anatomy in anatomies
